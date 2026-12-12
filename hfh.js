@@ -1,0 +1,5 @@
+const Search = document.getElementById('Search')
+const SearchButton = document.getElementById('SearchButton')
+const Cat1 = document.getElementById('Cat1')
+const Cat2 = document.getElementById('Cat2')
+const Cat3 = document.getElementById('Cat3')
