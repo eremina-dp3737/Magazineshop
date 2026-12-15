@@ -1,7 +1,7 @@
 const product = [
-    {title: 'набор', img: 'IMG_20261212_142525_497.jpg', price: '650$', category: 'Набор'},
-    {title: 'нитка', img: 'IMG_20261212_142643_397.jpg', price: '250$', category: 'Браслет на нитке'},
-    {title: 'пины', img: 'IMG_20261212_142915_264.jpg', price: '350$', category: 'Браслет на пинах'}
+  { title: 'набор', img: 'IMG_20261212_142525_497.jpg', price: '650$', category: 'Набор' },
+  { title: 'нитка', img: 'IMG_20261212_142643_397.jpg', price: '250$', category: 'Браслет на нитке' },
+  { title: 'пины', img: 'IMG_20261212_142915_264.jpg', price: '350$', category: 'Браслет на пинах' }
 ]
 
 const Search = document.getElementById('Search')
@@ -13,37 +13,40 @@ const MagazinesProducts = document.getElementById('MagazinesProducts')
 const Result = document.getElementById('Result')
 
 function renderProducts() {
-    MagazinesProducts.innerHTML = '';
-    let productFilt = product.filter((prods) => {
-      if (Cat1.checked) {
-        if (prods.category === Cat1) {
-          return prods.category == Cat1
-        } 
-      } else if (Cat2.checked) {
-        if (prods.category === Cat2) {
-          return prods.category == Cat2
-        }
-      } else if (Cat3.checked) {
-        if (prods.category === Cat3) {
-          return prods.category == Cat3
-        }
-      } else {
-        return true
+  MagazinesProducts.innerHTML = '';
+  let productFilt = product.filter((prods) => {
+    if (Cat1.checked) {
+      if (prods.category === Cat1) {
+        return prods.category == Cat1
       }
-
-      productFilt.foreach((prods) => {
-        const item = document.createElement('li')
-        const title = document.createElement('span')
-        title.textContent = product.title
-        const img = document.createElement('img')
-        img.scr = product.img
-        const price = document.createElement('span')
-        price.textContent = product.price 
-
-        item.append(title, img, price)
-        MagazinesProducts.append(item)
-      })
-    })
+    } else if (Cat2.checked) {
+      if (prods.category === Cat2) {
+        return prods.category == Cat2
+      }
+    } else if (Cat3.checked) {
+      if (prods.category === Cat3) {
+        return prods.category == Cat3
+      }
+    } else {
+      return true
     }
+
+  })
+
+  console.log(productFilt)
+
+  productFilt.forEach((prods) => {
+    const item = document.createElement('li')
+    const title = document.createElement('span')
+    title.textContent = prods.title
+    const img = document.createElement('img')
+    img.scr = prods.img
+    const price = document.createElement('span')
+    price.textContent = prods.price
+
+    item.append(title, img, price)
+    MagazinesProducts.append(item)
+  })
+}
 
 renderProducts();
